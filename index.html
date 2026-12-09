@@ -3993,7 +3993,7 @@
           <a href="#react/m1"><span class="num">1.</span><span>Основи TypeScript</span></a>
           <a href="#react/m2"><span class="num">2.</span><span>Компоненти та стан</span></a>
           <a href="#react/m3"><span class="num">3.</span><span>Форми та ефекти</span></a>
-          <a href="#react/m4"><span class="num">4.</span><span>Query та Formik</span></a>
+          <a href="#react/m4"><span class="num">4.</span><span>Форми з React Hook Form</span></a>
           <a href="#react/m5"><span class="num">5.</span><span>Мутації з React Query</span></a>
           <a href="#react/m6"><span class="num">6.</span><span>Вступ до Next.js та маршрутизація</span></a>
           <a href="#react/m7"><span class="num">7.</span><span>Розширена маршрутизація</span></a>
@@ -4017,30 +4017,31 @@
         <div class="module-banner">
           <span class="tag">МОДУЛЬ 1</span>
           <h2>Основи TypeScript</h2>
-          <p class="msub">Структура проєкту, типізація функцій, Axios та Promise без зайвого <code>any</code>.</p>
+          <p class="msub">Структура проєкту, типи через <code>type</code>, union замість <code>enum</code> і типізація <code>fetch</code>-запиту.</p>
         </div>
 
         <div class="item">
           <h3><span class="item-num">1.</span> Уважно дотримуйтесь структури проєкту</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
-            <p>У папці <code>src</code> повинні бути створені окремі файли від <code>task-1.ts</code> до <code>task-8.ts</code>, як вказано в ТЗ.</p>
+            <p>У папці <code>src</code> мають бути порожній <code>main.ts</code> і файли від <code>task-1.ts</code> до <code>task-8.ts</code>, як на схемі в ТЗ.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Перед здачею перевірте структуру проєкту та назви файлів. Автоперевірка орієнтується саме на них.</p>
+            <p>Перед здачею звірте структуру проєкту та назви файлів зі схемою. Інакше роботу не приймуть.</p>
+            <p>Підключати файли задач у <code>main.ts</code> не треба.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">2.</span> Не змінюйте назви змінних та функцій</h3>
+          <h3><span class="item-num">2.</span> Не змінюйте код задач</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
-            <p>У більшості завдань є пряма вимога залишити існуючі назви без змін.</p>
+            <p>У задачах є пряма вимога залишити назви, значення, тіла функцій і виклики без змін.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Ваше завдання — додати типізацію, а не переписувати готовий код.</p>
+            <p>Ваше завдання — додати типи, а не переписувати код.</p>
           </div>
         </div>
 
@@ -4057,62 +4058,62 @@
         </div>
 
         <div class="item">
-          <h3><span class="item-num">4.</span> Не використовуйте <code>any</code> без необхідності</h3>
+          <h3><span class="item-num">4.</span> Типи описуйте через <code>type</code>, а не <code>interface</code>, і не використовуйте <code>any</code></h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
-            <p>Головна мета цього модуля — навчитися правильно працювати з типами даних.</p>
+            <p>Студенти використовують <code>interface</code> або <code>any</code> замість конкретного типу.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Якщо хочеться написати <code>any</code>, спочатку подумайте, який конкретний тип там має бути.</p>
+            <p>ДЗ вимагає описувати типи через <code>type</code>. Якщо хочеться написати <code>any</code>, спочатку визначте конкретний тип.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">5.</span> Уважно типізуйте функції та <code>Promise</code></h3>
+          <h3><span class="item-num">5.</span> Уважно типізуйте функції та узагальнені типи (Generics)</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
             <p>Потрібно типізувати не лише параметри функцій, а й значення, які вони повертають.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Особливу увагу приділіть завданням із функціями, <b>Generics</b> та <code>Promise</code>.</p>
+            <p>Особливу увагу приділіть задачі 6 з узагальненою функцією і задачі 7 з колбеком: тип параметра <code>onComplete</code> — функція, яка приймає число і нічого не повертає.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">6.</span> Не забудьте типізувати Axios</h3>
+          <h3><span class="item-num">6.</span> Типізуйте HTTP-запит у задачі 8</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
-            <p>У восьмому завданні необхідно типізувати не тільки інтерфейс <code>Post</code>, а й сам запит через дженерик Axios.</p>
+            <p>Метод <code>res.json()</code> повертає <code>any</code>, тому без типів TypeScript не знає структуру відповіді API.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Перевірте, щоб TypeScript розумів структуру даних, які повертає API.</p>
+            <p>Створіть тип <code>Post</code>, вкажіть тип змінної <code>posts</code> як <code>Post[]</code>, а тип результату функції <code>fetchPosts</code> — <code>Promise&lt;Post[]&gt;</code>.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">7.</span> Використовуйте Prettier</h3>
+          <h3><span class="item-num">7.</span> Для набору значень використовуйте union-тип, а не <code>enum</code></h3>
+          <div class="callout c-error">
+            <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
+            <p>Для набору значень беруть <code>enum</code>, хоча в курсі вивчаються union-типи та літеральні типи.</p>
+          </div>
+          <div class="callout c-how">
+            <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
+            <p>Опишіть набір значень через union і літеральні типи, як у задачі 5.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <h3><span class="item-num">8.</span> Використовуйте Prettier</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
             <p>Один із критеріїв оцінювання — чистий та зрозумілий код.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Перед здачею запустіть форматування проєкту та переконайтеся, що код оформлений однаково у всіх файлах.</p>
-          </div>
-        </div>
-
-        <div class="item">
-          <h3><span class="item-num">8.</span> Якщо виникає помилка з <code>enum</code></h3>
-          <div class="callout c-error">
-            <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
-            <p>У деяких студентів проєкт не запускається через налаштування TypeScript.</p>
-          </div>
-          <div class="callout c-how">
-            <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Перевірте файл <code>tsconfig.json</code>. Якщо встановлено <code>"erasableSyntaxOnly": true</code>, спробуйте змінити значення на <code>false</code> або прибрати цю опцію.</p>
+            <p>Перед здачею відформатуйте код через Prettier, щоб він був оформлений однаково у всіх файлах.</p>
           </div>
         </div>
 
@@ -4127,8 +4128,8 @@
             <p>Перед відправкою переконайтеся, що:</p>
             <ul>
               <li>створені всі файли від <code>task-1.ts</code> до <code>task-8.ts</code>;</li>
-              <li>всі завдання виконані;</li>
-              <li>проєкт запускається без помилок;</li>
+              <li>всі задачі виконані;</li>
+              <li><code>npm run build</code> проходить без помилок;</li>
               <li>код відформатований через Prettier;</li>
               <li>у LMS додано посилання на GitHub-репозиторій.</li>
             </ul>
@@ -4140,23 +4141,35 @@
         <div class="module-banner">
           <span class="tag">МОДУЛЬ 2</span>
           <h2>Компоненти та стан</h2>
-          <p class="msub">Структура компонентів, єдине джерело стану в <code>App</code> та умовний рендеринг.</p>
+          <p class="msub">Шаблон проєкту, структура компонентів, єдине джерело стану в <code>App</code> та умовний рендеринг.</p>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">1.</span> Уважно дотримуйтесь структури компонентів</h3>
+          <h3><span class="item-num">1.</span> Створіть проєкт із шаблону</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
-            <p>Для кожного компонента повинна бути окрема папка в <code>src/components</code>, яка містить <code>.tsx</code> файл компонента та <code>.module.css</code> файл стилів з однаковими назвами.</p>
+            <p>Проєкт створюють з нуля, і в ньому немає готових стилів, <code>clsx</code> і аліасу <code>@/</code>.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Перевірте структуру перед здачею. Автоперевірка дуже чутлива до назв файлів і папок.</p>
+            <p>Створіть репозиторій <code>02-react-cafe</code> з шаблону <code>react-v4-cafe-template</code> (Use this template → Create a new repository), склонуйте його і встановіть залежності командою <code>npm install</code>.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">2.</span> Назви папок компонентів повинні починатися з великої літери</h3>
+          <h3><span class="item-num">2.</span> Уважно дотримуйтесь структури компонентів</h3>
+          <div class="callout c-error">
+            <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
+            <p>Кожен компонент має бути в окремій папці в <code>src/components</code>: файл <code>.tsx</code> поруч із файлом <code>.module.css</code> з тією самою назвою.</p>
+          </div>
+          <div class="callout c-how">
+            <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
+            <p>Створюйте компонент у папці, де вже лежать його стилі з шаблону, і імпортуйте стилі як <code>styles</code>. Стилі писати не треба.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <h3><span class="item-num">3.</span> Назви папок компонентів повинні починатися з великої літери</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
             <p>Часто студенти створюють папки <code>cafeinfo</code>, <code>votestats</code> або <code>voteoptions</code>.</p>
@@ -4169,91 +4182,105 @@
         </div>
 
         <div class="item">
-          <h3><span class="item-num">3.</span> Основний стан <code>votes</code> повинен знаходитися в <code>App</code></h3>
+          <h3><span class="item-num">4.</span> Основний стан <code>votes</code> повинен знаходитися в <code>App</code></h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
             <p>Іноді стан розносять по різних компонентах.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Єдине джерело даних має бути в компоненті <code>App</code>. Саме звідти потрібно передавати дані та функції через props в інші компоненти.</p>
+            <p>Єдине джерело даних має бути в компоненті <code>App</code>. Саме звідти передавайте дані та функції через пропси в інші компоненти.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">4.</span> Не мутуйте стан напряму</h3>
+          <h3><span class="item-num">5.</span> Не мутуйте стан напряму</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
             <p>Помилкою буде змінювати значення напряму: <code>votes.good += 1;</code></p>
           </div>
           <div class="callout c-how">
-            <div class="head"><span class="mark">✓</span>ПРАВИЛЬНО</div>
-            <p>Оновлюйте стан через функцію <code>setVotes()</code> з копіюванням попереднього об'єкта.</p>
+            <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
+            <p>Функція <code>addVote(type)</code> створює новий об'єкт стану через <code>setVotes()</code>, а потрібну властивість збільшує через обчислюваний ключ <code>[type]</code>.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">5.</span> Винесіть типи в окремий файл</h3>
+          <h3><span class="item-num">6.</span> Винесіть типи в окремий файл</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
-            <p>Інтерфейс <code>Votes</code> та тип <code>VoteType</code> використовуються в декількох компонентах.</p>
+            <p>Тип <code>Votes</code> і тип <code>VoteType</code> використовуються в декількох компонентах.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Створіть файл <code>src/types/votes.ts</code> та зберігайте спільні типи саме там.</p>
+            <p>Оголосіть їх через <code>type</code> у файлі <code>src/types/votes.ts</code> і імпортуйте в компоненти через <code>import type</code>.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">6.</span> Правильно реалізуйте умовний рендеринг</h3>
+          <h3><span class="item-num">7.</span> Імпортуйте через аліас <code>@/</code> і оголошуйте компоненти за правилами ТЗ</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
-            <p>При першому відкритті сторінки статистики ще немає.</p>
+            <p>Імпорти пишуть довгими відносними шляхами, а компоненти оголошують з експортом за замовчуванням.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Поки голосів немає, повинен відображатися компонент <code>Notification</code>. Після появи хоча б одного голосу — компонент <code>VoteStats</code>.</p>
+            <p>Імпорти з інших папок пишіть через <code>@/</code>, а файли з тієї самої папки — через <code>./</code>.</p>
+            <p>Компоненти оголошуйте як функції з іменованим експортом, пропси деструктуризуйте в параметрах компонента.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">7.</span> Кнопка Reset повинна з'являтися по умові</h3>
+          <h3><span class="item-num">8.</span> Не створюйте окремий стан для статистики</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
-            <p>Часто кнопку Reset залишають видимою завжди.</p>
+            <p><code>totalVotes</code> і <code>positiveRate</code> зберігають в окремих <code>useState</code>.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Передавайте пропс <code>canReset</code> та показуйте кнопку тільки тоді, коли кількість голосів більша за нуль.</p>
+            <p>Обчислюйте ці значення з <code>votes</code> під час кожного рендеру в <code>App</code>.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">8.</span> Використовуйте готові стилі з репозиторію</h3>
+          <h3><span class="item-num">9.</span> Правильно реалізуйте умовний рендеринг</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
-            <p>Основна задача цього ДЗ — React та TypeScript, а не написання CSS.</p>
+            <p>При першому відкритті сторінки голосів ще немає.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Скопіюйте готові <code>.module.css</code> файли з репозиторію, який вказаний у ТЗ, та зосередьтеся на логіці застосунку.</p>
+            <p>Поки голосів немає, відображайте <code>Notification</code>, а після першого голосу — <code>VoteStats</code>.</p>
+            <p>Кнопка <code>Reset</code> показується тільки тоді, коли є хоча б один голос: обчисліть значення з <code>totalVotes</code> і передайте його в пропс <code>canReset</code>.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">9.</span> Не змінюйте назви компонентів та пропсів</h3>
+          <h3><span class="item-num">10.</span> Об'єднуйте класи через <code>clsx</code></h3>
+          <div class="callout c-error">
+            <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
+            <p>Класи кнопок склеюють вручну через рядки, хоча в шаблоні вже є <code>clsx</code>.</p>
+          </div>
+          <div class="callout c-how">
+            <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
+            <p>Кожна кнопка має базовий клас <code>button</code> і клас свого варіанта. Об'єднуйте їх через <code>clsx</code>.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <h3><span class="item-num">11.</span> Не змінюйте назви компонентів та пропсів</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
             <p>Автоперевірка очікує саме ті назви, які вказані в ТЗ.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Використовуйте компоненти <code>CafeInfo</code>, <code>VoteOptions</code>, <code>VoteStats</code>, <code>Notification</code> та пропси з назвами, наведеними в завданні.</p>
+            <p>Використовуйте компоненти <code>CafeInfo</code>, <code>VoteOptions</code>, <code>VoteStats</code>, <code>Notification</code> і пропси <code>onVote</code>, <code>onReset</code>, <code>canReset</code>, <code>votes</code>, <code>totalVotes</code>, <code>positiveRate</code>.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">10.</span> Перед здачею перевірте проєкт повністю</h3>
+          <h3><span class="item-num">12.</span> Перед здачею перевірте проєкт повністю</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
             <p>Більшість помилок знаходиться вже після деплою.</p>
@@ -4262,12 +4289,11 @@
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
             <p>Перед відправкою переконайтеся, що:</p>
             <ul>
-              <li>проєкт збирається без помилок;</li>
-              <li>у консолі немає warning або error;</li>
-              <li>працює голосування;</li>
-              <li>працює Reset;</li>
-              <li>статистика оновлюється правильно;</li>
-              <li>Notification зникає після першого голосу;</li>
+              <li>код відформатований через Prettier;</li>
+              <li><code>npm run lint</code> і <code>npm run build</code> виконуються без помилок;</li>
+              <li>у консолі браузера немає помилок і попереджень;</li>
+              <li>кнопки Good, Neutral та Bad працюють, статистика оновлюється правильно;</li>
+              <li><code>Notification</code> зникає після першого голосу, а <code>Reset</code> з'являється тільки після нього;</li>
               <li>у LMS додані два посилання: GitHub та Vercel.</li>
             </ul>
           </div>
@@ -4278,23 +4304,35 @@
         <div class="module-banner">
           <span class="tag">МОДУЛЬ 3</span>
           <h2>Форми та ефекти</h2>
-          <p class="msub">Form Actions, робота з токеном, toast-повідомлення та коректний cleanup у <code>useEffect</code>.</p>
+          <p class="msub">Form Actions, запит до TMDB через <code>fetch</code>, сповіщення <code>sonner</code> і модальне вікно через <code>createPortal</code>.</p>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">1.</span> Уважно дотримуйтесь структури компонентів</h3>
+          <h3><span class="item-num">1.</span> Створіть проєкт із шаблону</h3>
+          <div class="callout c-error">
+            <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
+            <p>Проєкт створюють з нуля, і в ньому немає готових стилів, бібліотек і аліасу <code>@/</code>.</p>
+          </div>
+          <div class="callout c-how">
+            <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
+            <p>Створіть репозиторій <code>03-react-movies</code> з шаблону <code>react-v4-movies-template</code> і встановіть залежності командою <code>npm install</code>. У шаблоні вже є <code>clsx</code>, <code>lucide-react</code>, <code>sonner</code> і стилі всіх компонентів.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <h3><span class="item-num">2.</span> Уважно дотримуйтесь структури компонентів</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
             <p>Кожен компонент повинен знаходитися в окремій папці всередині <code>src/components</code> та містити <code>.tsx</code> файл компонента і <code>.module.css</code> файл стилів з однаковими назвами.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Перед здачею перевірте структуру папок і назви файлів. Автоперевірка перевіряє це дуже уважно.</p>
+            <p>Перед здачею перевірте структуру папок і назви файлів за схемою в ТЗ.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">2.</span> Назви папок компонентів повинні починатися з великої літери</h3>
+          <h3><span class="item-num">3.</span> Назви папок компонентів повинні починатися з великої літери</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
             <p>Часто студенти створюють папки з маленької літери.</p>
@@ -4306,71 +4344,86 @@
         </div>
 
         <div class="item">
-          <h3><span class="item-num">3.</span> Винесіть типи та API-запити в окремі файли</h3>
+          <h3><span class="item-num">4.</span> Винесіть типи та API-запити в окремі файли</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
-            <p>Інтерфейс <code>Movie</code> використовується в декількох компонентах.</p>
+            <p>Тип <code>Movie</code> використовується в декількох компонентах.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Створіть файл <code>src/types/movie.ts</code> для типів та <code>src/services/movieService.ts</code> для HTTP-запитів.</p>
+            <p>Опишіть тип <code>Movie</code> через <code>type</code> у файлі <code>src/types/movie.ts</code>, а HTTP-запити винесіть у <code>src/services/movieService.ts</code>. Тип імпортуйте через <code>import type</code>.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">4.</span> Не зберігайте токен у коді</h3>
+          <h3><span class="item-num">5.</span> Не зберігайте токен у коді</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
-            <p>Часто студенти залишають токен прямо в axios-конфігурації.</p>
+            <p>Часто студенти залишають токен прямо в коді або комітять файл з токеном.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Використовуйте <code>.env</code> файл та змінну <code>VITE_TMDB_TOKEN</code>. Токен не повинен потрапляти до репозиторію.</p>
+            <p>Скопіюйте <code>.env.example</code> у <code>.env.local</code> і впишіть свій токен у змінну <code>VITE_TMDB_TOKEN</code>. Шаблон уже ігнорує файли <code>*.local</code>, тому токен не потрапить до репозиторію.</p>
+            <p>Тип змінної опишіть у <code>src/vite-env.d.ts</code> через <code>interface ImportMetaEnv</code>. Це єдиний виняток з правила «типи тільки через <code>type</code>».</p>
+            <p>Перед деплоєм додайте <code>VITE_TMDB_TOKEN</code> на Vercel (Settings → Environment Variables) і зробіть повторний деплой.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">5.</span> Реалізуйте Form Actions у <code>SearchBar</code></h3>
+          <h3><span class="item-num">6.</span> Перевіряйте відповідь <code>fetch</code></h3>
+          <div class="callout c-error">
+            <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
+            <p><code>fetch</code> не кидає помилку, коли сервер відповідає кодом 4xx або 5xx.</p>
+          </div>
+          <div class="callout c-how">
+            <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
+            <p>У <code>fetchMovies(query)</code> перевірте <code>res.ok</code> і, якщо відповідь неуспішна, киньте помилку. Параметр <code>query</code> додайте через <code>URLSearchParams</code>, токен передайте в заголовку <code>Authorization: Bearer ...</code>, а тип результату вкажіть явно: <code>Promise&lt;Movie[]&gt;</code>.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <h3><span class="item-num">7.</span> Реалізуйте Form Actions у <code>SearchBar</code></h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
             <p>У цьому модулі форма повинна працювати через Form Actions.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Отримуйте значення безпосередньо з форми під час сабміту, як показано в конспекті та ТЗ.</p>
+            <p>Передайте в <code>action</code> форми функцію <code>handleFormSubmit</code>, яка отримує <code>FormData</code>. Перед викликом <code>onSubmit</code> приберіть пробіли на початку й у кінці запиту.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">6.</span> Не забудьте про повідомлення через React Hot Toast</h3>
+          <h3><span class="item-num">8.</span> Не забудьте про сповіщення через <code>sonner</code></h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
             <p>Є дві обов'язкові перевірки.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Показуйте повідомлення:</p>
+            <p>Показуйте <code>toast.error</code>:</p>
             <ul>
-              <li>якщо поле пошуку порожнє;</li>
-              <li>якщо API повернуло порожній масив фільмів.</li>
+              <li>якщо поле пошуку порожнє або містить тільки пробіли: <code>Please enter your search query.</code>;</li>
+              <li>якщо API повернуло порожній масив фільмів: <code>No movies found for your request.</code>.</li>
+              <li>Компонент <code>&lt;Toaster /&gt;</code> додайте один раз в <code>App</code>.</li>
             </ul>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">7.</span> Очищайте попередній результат пошуку</h3>
+          <h3><span class="item-num">9.</span> Очищайте попередній результат пошуку</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
             <p>При новому пошуку старі фільми не повинні залишатися на сторінці.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Перед новим запитом очищайте попередню колекцію фільмів.</p>
+            <p>Перед новим запитом очищайте попередню колекцію фільмів і скидайте стан помилки.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">8.</span> Правильно реалізуйте модальне вікно</h3>
+          <h3><span class="item-num">10.</span> Правильно реалізуйте модальне вікно</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
             <p><code>MovieModal</code> — одна з найчастіших причин помилок у цьому ДЗ.</p>
@@ -4379,29 +4432,28 @@
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
             <p>Модалка повинна:</p>
             <ul>
-              <li>відкриватися через <code>createPortal</code>;</li>
-              <li>закриватися по ESC;</li>
-              <li>закриватися по кліку на бекдроп;</li>
-              <li>закриватися по кнопці Close;</li>
-              <li>блокувати скрол сторінки під час відкриття.</li>
+              <li>рендеритися через <code>createPortal</code> у <code>document.body</code>;</li>
+              <li>закриватися по <code>Escape</code>, по кліку на бекдроп і по кнопці з іконкою <code>X</code> з <code>lucide-react</code>;</li>
+              <li>отримувати <code>titleId</code> через хук <code>useId</code>;</li>
+              <li>не рендерити <code>&lt;img&gt;</code>, якщо <code>backdrop_path</code> дорівнює <code>null</code>.</li>
             </ul>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">9.</span> Не забувайте очищати побічні ефекти</h3>
+          <h3><span class="item-num">11.</span> Не забувайте очищати побічні ефекти</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
             <p>Після закриття модалки часто залишаються слухачі подій або блокування скролу.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Використовуйте cleanup у <code>useEffect</code> та очищайте все, що було додано під час відкриття модального вікна.</p>
+            <p>Слухач клавіші <code>Escape</code> і <code>document.body.style.overflow = "hidden"</code> додавайте в ефекті, а у функції очищення прибирайте їх.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">10.</span> Перед здачею перевірте проєкт повністю</h3>
+          <h3><span class="item-num">12.</span> Перед здачею перевірте проєкт повністю</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
             <p>Більшість проблем знаходиться вже після деплою на Vercel.</p>
@@ -4410,12 +4462,12 @@
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
             <p>Перед відправкою переконайтеся, що:</p>
             <ul>
-              <li>пошук працює;</li>
-              <li>toast повідомлення відображаються;</li>
-              <li>Loader показується під час запиту;</li>
-              <li>ErrorMessage показується при помилці;</li>
-              <li>MovieModal відкривається та закривається всіма способами;</li>
-              <li>у консолі немає помилок;</li>
+              <li>код відформатований через Prettier, <code>npm run lint</code> і <code>npm run build</code> без помилок;</li>
+              <li>пошук працює, сповіщення відображаються;</li>
+              <li><code>Loader</code> показується під час запиту, <code>ErrorMessage</code> — при помилці;</li>
+              <li>фільми без постера показують заглушку «No poster»;</li>
+              <li><code>MovieModal</code> відкривається та закривається всіма способами;</li>
+              <li>у консолі немає помилок і попереджень;</li>
               <li>у LMS додані два посилання: GitHub та Vercel.</li>
             </ul>
           </div>
@@ -4425,19 +4477,19 @@
       <article class="module" id="react-m4">
         <div class="module-banner">
           <span class="tag">МОДУЛЬ 4</span>
-          <h2>Query та Formik</h2>
-          <p class="msub">Перехід на TanStack Query, пагінація та коректне налаштування <code>QueryClient</code>.</p>
+          <h2>Форми з React Hook Form</h2>
+          <p class="msub">Форма бронювання на React Hook Form і Zod, запити до бекенду курсу та помилки сервера через <code>setError</code>.</p>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">1.</span> Не змінюйте структуру проєкту</h3>
+          <h3><span class="item-num">1.</span> Уважно дотримуйтесь структури проєкту</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
-            <p>Структура компонентів залишається такою ж, як і в попередньому модулі.</p>
+            <p>Назви файлів, папок і їх вкладеність мають відповідати схемі з ТЗ. Інакше роботу не буде прийнято.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Кожен компонент повинен знаходитися в окремій папці всередині <code>src/components</code> та містити <code>.tsx</code> і <code>.module.css</code> файли з однаковими назвами.</p>
+            <p>Створіть репозиторій <code>04-react-booking</code> з шаблону <code>react-v4-booking-template</code>. Перед здачею порівняйте структуру зі схемою: <code>BookingForm.tsx</code> поруч із <code>BookingForm.module.css</code>, сервіс у <code>src/services/bookingService.ts</code>, типи в <code>src/types/booking.ts</code> і <code>src/types/room.ts</code>.</p>
           </div>
         </div>
 
@@ -4449,119 +4501,144 @@
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Використовуйте назви на кшталт: <code>SearchBar</code>, <code>MovieGrid</code>, <code>MovieModal</code>, <code>Loader</code>, <code>ErrorMessage</code>.</p>
+            <p>Використовуйте назви <code>App</code> і <code>BookingForm</code>, а файли стилів називайте так само: <code>BookingForm.module.css</code>.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">3.</span> React Query налаштовується тільки в <code>main.tsx</code></h3>
-          <div class="callout c-error">
-            <div class="head"><span class="mark">●</span>ТИПОВА ПОМИЛКА</div>
-            <p><code>QueryClient</code> створюють усередині <code>App</code> або інших компонентів.</p>
-          </div>
-          <div class="callout c-how">
-            <div class="head"><span class="mark">✓</span>ЯК ПРАВИЛЬНО</div>
-            <p>Створіть <code>QueryClient</code> один раз у <code>main.tsx</code> та обгорніть застосунок у <code>QueryClientProvider</code>.</p>
-          </div>
-        </div>
-
-        <div class="item">
-          <h3><span class="item-num">4.</span> Використовуйте <code>useQuery</code> замість <code>useEffect</code></h3>
-          <div class="callout c-error">
-            <div class="head"><span class="mark">●</span>ТИПОВА ПОМИЛКА</div>
-            <p>Після підключення TanStack Query студенти продовжують завантажувати дані через <code>useEffect</code>.</p>
-          </div>
-          <div class="callout c-how">
-            <div class="head"><span class="mark">✓</span>ЯК ПРАВИЛЬНО</div>
-            <p>Логіка отримання фільмів повинна працювати через <code>useQuery</code>. Саме це є основною метою цього рефакторингу.</p>
-          </div>
-        </div>
-
-        <div class="item">
-          <h3><span class="item-num">5.</span> Не забудьте оновити типи відповіді API</h3>
-          <div class="callout c-error">
-            <div class="head"><span class="mark">●</span>ТИПОВА ПОМИЛКА</div>
-            <p>Залишається стара типізація тільки для <code>results</code>.</p>
-          </div>
-          <div class="callout c-how">
-            <div class="head"><span class="mark">✓</span>ЯК ПРАВИЛЬНО</div>
-            <p>У відповіді TMDB тепер використовується також <code>total_pages</code>, тому інтерфейси потрібно оновити.</p>
-          </div>
-        </div>
-
-        <div class="item">
-          <h3><span class="item-num">6.</span> Правильно реалізуйте пагінацію</h3>
+          <h3><span class="item-num">3.</span> Типи описуйте через <code>type</code> і імпортуйте через <code>import type</code></h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
-            <p>Після зміни сторінки повинен виконуватися новий запит до API.</p>
+            <p>Компоненти й типи в проєкті мають оголошуватися за правилами з ТЗ.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Додавайте параметр <code>page</code> до запиту та включайте номер сторінки в <code>queryKey</code>.</p>
+            <p>Компоненти оголошуйте як функції з іменованим експортом. Типи описуйте через <code>type</code> і імпортуйте через <code>import type</code>. Виняток — <code>ImportMetaEnv</code> у <code>vite-env.d.ts</code>.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">7.</span> Зверніть увагу на імпорт <code>react-paginate</code> у Vite 8+</h3>
-          <div class="callout c-error">
-            <div class="head"><span class="mark">●</span>ТИПОВА ПОМИЛКА</div>
-            <p>Компонент не рендериться або виникають проблеми з типізацією.</p>
-          </div>
-          <div class="callout c-how">
-            <div class="head"><span class="mark">✓</span>ЯК ПРАВИЛЬНО</div>
-            <p>Використовуйте варіант імпорту з ТЗ. Для Vite 8+ звичайний імпорт може працювати некоректно.</p>
-          </div>
-        </div>
-
-        <div class="item">
-          <h3><span class="item-num">8.</span> Пагінація повинна відображатися по умові</h3>
-          <div class="callout c-error">
-            <div class="head"><span class="mark">●</span>ТИПОВА ПОМИЛКА</div>
-            <p>Компонент пагінації показується навіть коли сторінка лише одна.</p>
-          </div>
-          <div class="callout c-how">
-            <div class="head"><span class="mark">✓</span>ЯК ПРАВИЛЬНО</div>
-            <p>Рендерьте <code>ReactPaginate</code> тільки якщо <code>totalPages &gt; 1</code>.</p>
-          </div>
-        </div>
-
-        <div class="item">
-          <h3><span class="item-num">9.</span> Не ламайте логіку попереднього ДЗ</h3>
+          <h3><span class="item-num">4.</span> Не пишіть CSS і не змінюйте шаблон</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
-            <p>Усі можливості з минулого завдання повинні залишитися працюючими.</p>
+            <p>Стилі вже готові, а шаблон уже налаштований: Vite, ESLint, React Compiler, бібліотеки та аліас <code>@/</code>.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
-            <p>Перевірте:</p>
+            <p>Імпорти з інших папок пишіть через <code>@/</code>, а файли з тієї самої папки — через <code>./</code>. Стилі імпортуйте як <code>styles</code>.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <h3><span class="item-num">5.</span> Додайте директиву <code>"use no memo";</code> у <code>BookingForm</code></h3>
+          <div class="callout c-error">
+            <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
+            <p>React Hook Form керує полями через ref, і з React Compiler форма після скидання перестає реагувати на введення.</p>
+          </div>
+          <div class="callout c-how">
+            <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
+            <p>Першим рядком тіла компонента <code>BookingForm</code> напишіть <code>"use no memo";</code>. Вона вимикає React Compiler тільки для цього компонента.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <h3><span class="item-num">6.</span> Описуйте валідацію через схему Zod</h3>
+          <div class="callout c-error">
+            <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
+            <p>Перевірку полів пишуть вручну через <code>useState</code> і <code>if</code>.</p>
+          </div>
+          <div class="callout c-how">
+            <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
+            <p>Опишіть правила у схемі <code>bookingSchema</code> над компонентом і підключіть її до <code>useForm</code> через <code>zodResolver</code> з <code>@hookform/resolvers</code>, з режимом валідації <code>onTouched</code>.</p>
+            <p>Тип даних форми отримайте зі схеми через <code>z.infer</code>. Узагальнений тип у <code>useForm</code> не передавайте: він виведеться зі схеми.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <h3><span class="item-num">7.</span> Зверніть увагу на особливі поля в схемі</h3>
+          <div class="callout c-error">
+            <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
+            <p>Частина полів дає не той тип, який очікує схема, і валідація спрацьовує неправильно.</p>
+          </div>
+          <div class="callout c-how">
+            <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
+            <p>У схемі:</p>
             <ul>
-              <li>пошук фільмів;</li>
-              <li>toast повідомлення;</li>
-              <li>Loader;</li>
-              <li>ErrorMessage;</li>
-              <li>MovieModal;</li>
-              <li>очищення попередніх результатів пошуку.</li>
+              <li>кількість гостей перетворюйте на число через <code>z.coerce.number()</code>;</li>
+              <li>необов'язковий email описуйте як <code>z.email(...).or(z.literal(""))</code>;</li>
+              <li>для дати ставте <code>.min(1)</code> перед <code>.refine</code>, а порівнюйте з <code>new Date().toLocaleDateString("en-CA")</code>;</li>
+              <li>обов'язковий вибір <code>mealPlan</code> перевіряйте через <code>.min(1)</code>;</li>
+              <li>групу чекбоксів <code>extras</code> опишіть як <code>z.array(z.string())</code>, інакше поле не потрапить у дані форми.</li>
             </ul>
-            <p>Після рефакторингу функціонал не повинен погіршитися.</p>
           </div>
         </div>
 
         <div class="item">
-          <h3><span class="item-num">10.</span> Перед здачею перевірте проєкт на Vercel</h3>
+          <h3><span class="item-num">8.</span> Адресу бекенду беріть зі змінних оточення</h3>
           <div class="callout c-error">
             <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
-            <p>Іноді локально все працює, а після деплою виникають проблеми.</p>
+            <p>Адреса бекенду не має бути записана в коді.</p>
+          </div>
+          <div class="callout c-how">
+            <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
+            <p>Скопіюйте <code>.env.example</code> у <code>.env</code>: у ньому вже є <code>VITE_API_URL</code>. Читайте адресу через <code>import.meta.env</code> і опишіть її в <code>ImportMetaEnv</code> у <code>vite-env.d.ts</code>. Файл <code>.env</code> уже є в <code>.gitignore</code>.</p>
+            <p>Перед деплоєм додайте <code>VITE_API_URL</code> на Vercel (Settings → Environment Variables) і зробіть повторний деплой.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <h3><span class="item-num">9.</span> Запити на сервер виносьте в <code>bookingService.ts</code></h3>
+          <div class="callout c-error">
+            <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
+            <p>Компоненти не повинні викликати HTTP-запити напряму.</p>
+          </div>
+          <div class="callout c-how">
+            <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
+            <p>Створіть функції <code>fetchRooms()</code> і <code>createBooking(booking)</code> з типізованими параметрами та результатом. Обидві перевіряють <code>res.ok</code>, а <code>createBooking</code> бере текст помилки з поля <code>message</code> відповіді сервера.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <h3><span class="item-num">10.</span> Помилки сервера показуйте через <code>setError("root", …)</code></h3>
+          <div class="callout c-error">
+            <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
+            <p>Помилка від сервера має бути видна користувачу, а не лише в консолі.</p>
+          </div>
+          <div class="callout c-how">
+            <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
+            <p>Обробіть помилку <code>createBooking</code> у <code>handleFormSubmit</code> через <code>try…catch</code> і передайте її текст у <code>setError("root", …)</code>. Показуйте <code>errors.root.message</code> над кнопкою. Після помилки форма лишається заповненою.</p>
+            <p>Через Sonner показуйте тільки успіх: <code>toast.success</code> з ім'ям гостя і датою заїзду. <code>&lt;Toaster /&gt;</code> додайте один раз в <code>App</code>.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <h3><span class="item-num">11.</span> Скидайте форму в ефекті</h3>
+          <div class="callout c-error">
+            <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
+            <p>Форму скидають прямо в <code>handleFormSubmit</code>, і вона поводиться непередбачувано.</p>
+          </div>
+          <div class="callout c-how">
+            <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
+            <p>Скидайте форму в ефекті, коли <code>isSubmitSuccessful</code> стає <code>true</code>. Поки триває запит (<code>isSubmitting</code>), кнопка неактивна і має текст <code>Booking...</code>.</p>
+          </div>
+        </div>
+
+        <div class="item">
+          <h3><span class="item-num">12.</span> Перед здачею перевірте проєкт повністю</h3>
+          <div class="callout c-error">
+            <div class="head"><span class="mark">●</span>НА ЩО ЗВЕРНУТИ УВАГУ</div>
+            <p>Вимога ДЗ — відсутність помилок і попереджень у консолі браузера.</p>
           </div>
           <div class="callout c-how">
             <div class="head"><span class="mark">✓</span>РЕКОМЕНДАЦІЯ</div>
             <p>Перед здачею перевірте:</p>
             <ul>
-              <li>пошук;</li>
-              <li>перемикання сторінок;</li>
-              <li>коректне оновлення URL запитів;</li>
-              <li>роботу React Query;</li>
-              <li>відсутність помилок у консолі;</li>
-              <li>правильність GitHub та Vercel посилань у LMS.</li>
+              <li>код відформатований Prettier, <code>npm run lint</code> і <code>npm run build</code> без помилок;</li>
+              <li>помилки валідації показуються під полями;</li>
+              <li>бронювання з коректними даними створюється, з'являється <code>toast.success</code>, а форма скидається;</li>
+              <li>для Attic Room з 3 гостями над кнопкою з'являється «This room fits up to 2 guests»;</li>
+              <li>у консолі немає помилок і попереджень, зокрема після помилки сервера;</li>
+              <li>у LMS додані два посилання: GitHub та Vercel.</li>
             </ul>
           </div>
         </div>
